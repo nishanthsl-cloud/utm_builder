@@ -60,14 +60,14 @@ function fillBaseForm(doc, win, { campaignType, destUrl, campaignName }) {
 test('Campaign Type dropdown is config-driven and includes Podcast + Blog while preserving existing options', () => {
   withApp((doc) => {
     const values = Array.from(doc.getElementById('campaignType').options).map(o => o.value);
-    assert.deepEqual(values, ['', 'Event', 'Webinar', 'Content Syndication', 'Newsletter', 'Website', 'Podcast', 'Blog']);
+    assert.deepEqual(values, ['', 'Announcement', 'Event', 'Webinar', 'Content', 'Content Syndication', 'Newsletter', 'Website', 'Podcast', 'Blog']);
   });
 });
 
 test('Campaign Type helper copy reflects that some types prefill UTM fields', () => {
   withApp((doc) => {
     const hints = Array.from(doc.querySelectorAll('.hint')).map(h => h.textContent);
-    assert.ok(hints.some(h => h.includes('Some campaign types may prefill recommended UTM fields')));
+    assert.ok(hints.some(h => h.includes("Doesn't affect the tagged URL, except Podcast — which auto-fills utm_term from the Episode Number below.")));
   });
 });
 
