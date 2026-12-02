@@ -248,16 +248,7 @@ const CHANNELS = [
   { id: "partner_website", label: "Partner website", medium: "referral", source: "partner", contentMode: "optional" },
   { id: "sales_outreach", label: "Sales outreach", medium: "direct", source: "sales_sdr", contentMode: "optional" },
   { id: "website_banner", label: "Website banner", medium: "direct", source: "home", contentMode: "optional" },
-  { id: "webinar_promo",  label: "Webinar promo",  medium: "webinar", source: "sequel", contentMode: "optional" },
-  { id: "event_promo",    label: "Event promo",    medium: "event",   sourceOptions: ["speaker","community","booth-qr"], contentMode: "optional" },
-  { id: "content_syndication", label: "Content syndication", medium: "email", source: "hubspot", contentMode: "required" },
-  { id: "community", label: "Community", medium: "community", sourceOptions: ["linkedin","instagram","youtube","newsletter","website","reddit"], contentMode: "optional" },
-  { id: "pdf", label: "PDF", medium: "pdf", sourceOptions: ["gated-download","ungated-download"], contentMode: "optional" },
-  { id: "ebook", label: "Ebook", medium: "ebook", sourceOptions: ["gated-download","ungated-download"], contentMode: "optional" },
-  { id: "press_release", label: "Press release", medium: "organic", sourceOptions: ["pr-newswire","businesswire","globenewswire","company-site","media-pickup"], contentMode: "optional" },
-  { id: "blog", label: "Blog", medium: "blog", source: "organic", contentMode: "optional" },
-  { id: "hub", label: "Hub", medium: "hub", source: "organic", contentMode: "optional" },
-  { id: "quiz", label: "Quiz", medium: "quiz", source: "organic", contentMode: "optional" }
+  { id: "webinar_promo",  label: "Webinar promo",  medium: "webinar", source: "sequel", contentMode: "optional" }
 ];
 
 const EXAMPLE = {
@@ -374,7 +365,10 @@ function renderSubfields(ch) {
       ${CONTENT_OPTIONS.map(c => `<option value="${c}">${c}</option>`).join("")}
     </select><div class="err show" data-content-err="${ch.id}" style="display:none;">Content is required for this channel.</div></div>`;
   } else {
-    html += `<div><label>Content (optional)</label><input type="text" data-field="content" data-chan="${ch.id}"></div>`;
+    html += `<div><label>Content (optional)</label><select data-field="content" data-chan="${ch.id}">
+      <option value="">Select...</option>
+      ${CONTENT_OPTIONS.map(c => `<option value="${c}">${c}</option>`).join("")}
+    </select></div>`;
   }
   html += `<div><label>Term (optional)</label><input type="text" data-field="term" data-chan="${ch.id}"></div>`;
   sub.innerHTML = html;
